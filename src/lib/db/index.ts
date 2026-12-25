@@ -7,8 +7,8 @@ let database: MySql2Database<typeof schema> | undefined;
 function getPool() {
   if (pool) return pool;
   const url = process.env.MYSQL_URL;
-  const common = { connectionLimit: Number(process.env.DB_POOL_SIZE ?? 5), timezone: "Z", decimalNumbers: false, enableKeepAlive: true, keepAliveInitialDelay: 0 };
-  if (url) pool = mysql.createPool(url + (url.includes("?") ? "&" : "?") + "connectionLimit=" + common.connectionLimit + "&timezone=Z");
+  const common = { connectionLimit: Number(process.env.DB_POOL_SIZE ?? 5), timezone: "Z", decimalNumbers: false, enableKeepAlive: true, allowPublicKeyRetrieval: true, keepAliveInitialDelay: 0 };
+  if (url) pool = mysql.createPool({ uri: url, ...common });
   else {
     const { MYSQLHOST, MYSQLPORT, MYSQLUSER, MYSQLPASSWORD, MYSQLDATABASE } = process.env;
     if (!MYSQLHOST || !MYSQLUSER || MYSQLPASSWORD === undefined || !MYSQLDATABASE) throw new Error("MySQL environment is incomplete. Configure MYSQL_URL or MYSQLHOST, MYSQLUSER, MYSQLPASSWORD, and MYSQLDATABASE.");

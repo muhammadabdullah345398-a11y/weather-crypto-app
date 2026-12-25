@@ -22,7 +22,8 @@ function getConnectionConfig() {
 
 let connection;
 try {
-  connection = await mysql.createConnection(getConnectionConfig());
+  const config = getConnectionConfig();
+  connection = await mysql.createConnection({ ...(typeof config === "string" ? { uri: config } : config), allowPublicKeyRetrieval: true });
   await migrate(drizzle(connection), { migrationsFolder: "./drizzle" });
   console.log("Drizzle migrations applied successfully.");
 } catch (error) {

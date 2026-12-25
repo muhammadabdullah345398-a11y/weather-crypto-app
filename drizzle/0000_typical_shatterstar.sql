@@ -11,7 +11,7 @@ CREATE TABLE `account` (
 	`scope` text,
 	`password` text,
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `account_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -33,7 +33,7 @@ CREATE TABLE `holding` (
 	`coin_id` varchar(80) NOT NULL,
 	`symbol` varchar(16) NOT NULL,
 	`quantity` decimal(30,12) NOT NULL DEFAULT '0',
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `holding_id` PRIMARY KEY(`id`),
 	CONSTRAINT `holding_portfolio_coin_uq` UNIQUE(`portfolio_id`,`coin_id`)
 );
@@ -44,7 +44,7 @@ CREATE TABLE `portfolio` (
 	`name` varchar(80) NOT NULL,
 	`currency` varchar(3) NOT NULL DEFAULT 'USD',
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `portfolio_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -54,7 +54,7 @@ CREATE TABLE `user_preference` (
 	`currency` varchar(3) NOT NULL DEFAULT 'USD',
 	`timezone` varchar(64) NOT NULL DEFAULT 'UTC',
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `user_preference_id` PRIMARY KEY(`id`),
 	CONSTRAINT `user_preference_user_id_unique` UNIQUE(`user_id`)
 );
@@ -64,7 +64,7 @@ CREATE TABLE `session` (
 	`expires_at` timestamp(3) NOT NULL,
 	`token` varchar(255) NOT NULL,
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	`ip_address` varchar(64),
 	`user_agent` text,
 	`user_id` varchar(36) NOT NULL,
@@ -93,7 +93,7 @@ CREATE TABLE `user` (
 	`email_verified` boolean NOT NULL DEFAULT false,
 	`image` text,
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `user_id` PRIMARY KEY(`id`),
 	CONSTRAINT `user_email_unique` UNIQUE(`email`)
 );
@@ -104,7 +104,7 @@ CREATE TABLE `verification` (
 	`value` text NOT NULL,
 	`expires_at` timestamp NOT NULL,
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `verification_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -123,7 +123,7 @@ CREATE TABLE `watchlist` (
 	`user_id` varchar(36) NOT NULL,
 	`name` varchar(80) NOT NULL,
 	`created_at` timestamp(3) NOT NULL DEFAULT (now()),
-	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`updated_at` timestamp(3) NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP(3),
 	CONSTRAINT `watchlist_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
